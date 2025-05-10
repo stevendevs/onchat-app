@@ -1,0 +1,44 @@
+
+
+<div class="w-64 h-screen bg-gray-600 text-white">
+<!-- Logo o título -->
+<div class="p-4 border-b border-gray-700">
+
+  <div class="flex justify-end w-full p-4">
+
+<% if @server.owner == current_user %> 
+ <%= link_to "Create channel", new_server_channel_path(@server),
+        data: { turbo_frame: :dashboard },
+        class: "text-sm font-medium text-white bg-black hover:bg-gray-900 px-4 py-2 rounded-lg transition-colors duration-200" %>
+
+<% end %>
+
+</div>
+
+</div>
+
+<!-- Elementos de navegación -->
+<div class="p-4">
+<% @server.channels.each do |channel| %>
+  <%= link_to server_channel_path(@server, channel), data: { turbo_frame: :dashboard } do %>
+    <div class="py-2 px-4 rounded hover:bg-gray-700 cursor-pointer text-white">
+      <span class="text-base text-white text-gray-800 font-semibold"><%= channel.name %></span>
+    </div>
+  <% end %>
+ 
+  <% end %>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+

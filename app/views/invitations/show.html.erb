@@ -1,0 +1,14 @@
+<div class="w-full h-screen flex flex-col items-center pt-24">
+  <div class="min-w-[90vw] h-[40vh] rounded-lg bg-gray-600 flex flex-col items-center p-4"> 
+    <h1 class="text-2xl text-gray-100">You are invited  to join a server</h1>
+        <h2 class="text-4xl text-gray-100"> <%= @invite_link.server_name %></h2>
+        <p class="text-2xl text-gray-100">owned by <%= @invite_link.server.owner.username %></p>
+
+  <%= link_to "Join Server", invitations_path(uniq_id: @invite_link.uniq_id), class: "px-3 py-2 rounded-lg text-3xl bg-blue-500 text-blue-50 mt-auto hover:scale-105 hover:bg-blue-600",
+        data: { turbo_method: :post } %>
+
+
+
+        
+  </div>
+</div>

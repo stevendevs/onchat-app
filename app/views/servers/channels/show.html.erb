@@ -1,0 +1,58 @@
+<% content_for :title, "Showing channel" %>
+
+<%= turbo_frame_tag :dashboard do %>
+  <%= turbo_stream_from @server_channel %>
+  <div class="flex">
+    <!-- Sidebar stays visible -->
+    <%= render "servers/sidebar" %>
+
+    <!-- Main Chat Area -->
+   
+    <div class="flex-1 p-10 bg-gray-100 bg-lime-300">
+  
+ 
+      <h1 class="text-center"><%= @server_channel.name %></h1>
+      <div class="h-[66vh] w-full space-y-4 px-4 overflow-y-auto" id="messages">
+        <% @server_channel.messages.order(created_at: :asc).each do |message| %>
+          
+          
+          
+          
+          <!-- message -->
+           <%= render partial: "message", locals: { message: message } %>
+
+        <% end %>
+      </div>
+
+      <!-- Message Form (only one needed) -->
+      <div class="h-34 w-full px-4 mt-4">
+        <%= form_with url: server_channel_messages_path(@server, @server_channel), scope: :message, local: true do |f| %>
+          <div class="flex space-x-2">
+            <%= f.text_area :body,
+              rows: 1,
+              class: "flex-1 resize-none border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500",
+              placeholder: "Escribe un mensaje..." %>
+
+            <%= f.submit "Enviar", class: "bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg px-4 py-2 transition-colors duration-200" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
