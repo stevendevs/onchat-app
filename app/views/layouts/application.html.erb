@@ -26,7 +26,14 @@
   <body>
   <%=  render "layouts/navbar"  %>
   
+<% if ['/users/sign_up', '/users/sign_in'].include?(request.path) %>
+ 
+<div class="bg-white" data: {turbo: "permanet"} > 
+<%= render "devise/shared/links" %>
 
+</div>
+
+<% end %>
 
   <main class="">
       <%= yield %>
