@@ -181,3 +181,6 @@ npm install -D @tailwindcss/forms
   
     </div>
     <% end %>
+
+
+    devise turbo 
